@@ -1,0 +1,282 @@
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   📖 VINTAGE UTILITY CLASSES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   These are REUSABLE CSS classes that implement our vintage design system.
+   Think of them as "stamps" — you stamp .ledger-card on any div and it 
+   instantly looks like a page from an old finance book.
+   
+   CONCEPT: UTILITY CSS vs COMPONENT CSS
+   Tailwind gives us atomic utilities (p-4, text-lg, flex).
+   But sometimes you need a COMBO of styles that repeats often.
+   That's what these classes are — pre-composed "recipes."
+   
+   COMMON BEGINNER MISTAKE:
+   Creating these too early. You should only extract a utility class
+   when you find yourself repeating the same 5+ Tailwind classes in
+   3+ different places. We know our design well enough to do this upfront.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ━━━━━━━━ LEDGER CARD ━━━━━━━━ 
+   The main content container — looks like a page from a finance ledger.
+   Used for: transaction cards, budget cards, chart containers, etc.
+*/
+.ledger-card {
+  background-color: var(--color-cream);
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 1.6rem,
+    rgba(200, 169, 110, 0.2) 1.6rem,
+    rgba(200, 169, 110, 0.2) calc(1.6rem + 1px)
+  );
+  background-position: 0 0.8rem;
+  border: 1px solid var(--color-brass);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.ledger-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-1px);
+}
+
+/* Red margin line like a real ledger */
+.ledger-card--margin {
+  border-left: 2px solid var(--color-burgundy);
+  padding-left: 2rem;
+}
+
+.ledger-card--margin::before {
+  content: '';
+  position: absolute;
+  left: 1.5rem;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(114, 47, 55, 0.15);
+}
+
+/* Dark mode ledger card */
+html.dark .ledger-card {
+  background-color: #2A1A10;
+  border-color: var(--color-sepia);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+html.dark .ledger-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* ━━━━━━━━ WAX SEAL BADGE ━━━━━━━━ 
+   Circular category badges that look like wax seals on old letters.
+*/
+.wax-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--color-burgundy), #5A1A23);
+  color: var(--color-candlelight);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow:
+    0 2px 4px rgba(44, 26, 14, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+
+/* Embossed ring effect */
+.wax-seal::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Category-specific seal colors */
+.wax-seal--food { background: radial-gradient(circle at 35% 35%, #8B4513, #5C2E0A); }
+.wax-seal--travel { background: radial-gradient(circle at 35% 35%, #2E5A3E, #1A3D28); }
+.wax-seal--rent { background: radial-gradient(circle at 35% 35%, #6B4226, #4A2D18); }
+.wax-seal--shopping { background: radial-gradient(circle at 35% 35%, #7B3F6B, #5A2D4E); }
+.wax-seal--entertainment { background: radial-gradient(circle at 35% 35%, #8B6914, #6B4F0A); }
+.wax-seal--health { background: radial-gradient(circle at 35% 35%, #2D6B4F, #1A4D35); }
+.wax-seal--utilities { background: radial-gradient(circle at 35% 35%, #4A6B8B, #334D66); }
+.wax-seal--subscriptions { background: radial-gradient(circle at 35% 35%, #6B3A3A, #4D2828); }
+.wax-seal--income { background: radial-gradient(circle at 35% 35%, var(--color-success), #3D6B22); }
+
+/* ━━━━━━━━ BRASS ACCENTS ━━━━━━━━ 
+   Shiny brass-colored decorative elements.
+*/
+.brass-accent {
+  color: var(--color-brass);
+  text-shadow: 0 1px 0 rgba(212, 168, 86, 0.3);
+}
+
+.brass-button {
+  background: linear-gradient(135deg, var(--color-brass), var(--color-brass-light));
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  box-shadow: var(--shadow-ledger);
+  transition: all 0.2s ease;
+}
+
+.brass-button:hover {
+  background: linear-gradient(135deg, var(--color-brass-light), var(--color-gold));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.brass-button:active {
+  transform: translateY(0);
+  box-shadow: inset 0 1px 2px rgba(44, 26, 14, 0.2);
+}
+
+html.dark .brass-button {
+  color: var(--color-ink);
+}
+
+/* ━━━━━━━━ INK SEPARATOR ━━━━━━━━ 
+   A decorative divider that looks like an ink blot.
+*/
+.ink-separator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  color: var(--color-brass);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.ink-separator::before,
+.ink-separator::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-brass),
+    transparent
+  );
+}
+
+/* ━━━━━━━━ PARCHMENT BACKGROUND ━━━━━━━━ */
+.parchment-bg {
+  background-color: var(--color-parchment);
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(200, 169, 110, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(139, 94, 60, 0.05) 0%, transparent 50%);
+}
+
+html.dark .parchment-bg {
+  background-color: #1A0F08;
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, rgba(212, 168, 86, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(255, 214, 153, 0.03) 0%, transparent 50%);
+}
+
+/* ━━━━━━━━ ROMAN NUMERAL PAGE MARKER ━━━━━━━━ */
+.page-marker {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--color-brass);
+  opacity: 0.6;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ━━━━━━━━ FOUNTAIN PEN ICON ACCENT ━━━━━━━━ */
+.fountain-pen-accent {
+  color: var(--color-sepia);
+  opacity: 0.7;
+  font-size: 1.1rem;
+}
+
+/* ━━━━━━━━ GRID BACKGROUND (for Dashboard) ━━━━━━━━ */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(200, 169, 110, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 169, 110, 0.08) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
+html.dark .grid-bg {
+  background-image: 
+    linear-gradient(rgba(200, 169, 110, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 169, 110, 0.04) 1px, transparent 1px);
+}
+
+/* ━━━━━━━━ FORM INPUTS (Vintage Style) ━━━━━━━━ */
+.vintage-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-ink);
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-parchment-dark);
+  border-bottom: 2px solid var(--color-brass);
+  border-radius: 0.25rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vintage-input:focus {
+  border-bottom-color: var(--color-leather);
+  box-shadow: 0 2px 0 0 var(--color-leather);
+}
+
+.vintage-input::placeholder {
+  color: var(--color-brass);
+  opacity: 0.6;
+  font-style: italic;
+}
+
+html.dark .vintage-input {
+  background-color: #2A1A10;
+  color: var(--color-candlelight);
+  border-color: var(--color-sepia);
+  border-bottom-color: var(--color-brass);
+}
+
+html.dark .vintage-input:focus {
+  border-bottom-color: var(--color-gold);
+  box-shadow: 0 2px 0 0 var(--color-gold);
+}
+
+/* ━━━━━━━━ TOAST CUSTOMIZATION ━━━━━━━━ */
+.Toastify__toast {
+  font-family: var(--font-body) !important;
+  border-radius: var(--radius-card) !important;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ✅ WHAT JUST HAPPENED?
+   We built a library of vintage design "stamps":
+   - .ledger-card → any container becomes a ledger page
+   - .wax-seal → category badges look like wax seals on old letters  
+   - .brass-button → CTAs have a polished brass finish
+   - .ink-separator → decorative dividers between sections
+   - .vintage-input → form fields with an underline quill-style
+   - .grid-bg → faint grid pattern for the dashboard
+   All of these have dark mode variants built in.
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
