@@ -31,46 +31,44 @@ function Layout({ children }) {
   };
 
   const isActive = (path) => {
-    if (path === '/transactions' && location.pathname === '/transactions/new') {
-      return false;
-    }
+    if (path === '/transactions' && location.pathname === '/transactions/new') return false;
     return location.pathname === path;
   };
 
   return (
     <div className="flex min-h-screen">
-      {/* ── SIDEBAR (Drawer) ── */}
+      {/* Sidebar */}
       <aside
         className={`
           fixed top-0 left-0 z-40 h-screen w-60
           flex flex-col
-          bg-ink text-parchment
           transition-transform duration-300 ease-in-out
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
-        style={{
-          backgroundColor: darkMode ? '#0D0704' : undefined,
-        }}
+        style={{ backgroundColor: '#111827' }}
       >
-        {/* Brand Header */}
-        <div className="px-5 py-5 border-b border-parchment/10">
+        {/* Brand */}
+        <div className="px-5 py-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
           <div className="flex items-center justify-between">
             <h1
-              className="text-lg tracking-wide"
-              style={{ fontFamily: 'var(--font-heading)', color: darkMode ? 'var(--color-gold)' : 'var(--color-parchment)' }}
+              className="text-lg tracking-tight"
+              style={{ fontFamily: 'var(--font-heading)', color: '#FFFFFF' }}
             >
               Hisaab
             </h1>
             <button
               onClick={() => setSidebarOpen(false)}
-              className="p-1.5 rounded-lg text-parchment/40 hover:text-parchment hover:bg-parchment/5 transition-all"
+              className="p-1.5 rounded-lg transition-all"
+              style={{ color: 'rgba(255,255,255,0.5)' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = '#FFFFFF'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.5)'}
             >
               <FiX className="text-lg" />
             </button>
           </div>
         </div>
 
-        {/* Navigation Links */}
+        {/* Navigation */}
         <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -81,83 +79,92 @@ function Layout({ children }) {
                 key={item.path}
                 to={item.path}
                 onClick={() => setSidebarOpen(false)}
-                className={`
-                  group flex items-center gap-3 px-3 py-2.5 rounded-lg
-                  transition-all duration-200 text-sm
-                  ${active
-                    ? 'bg-brass/15 text-brass'
-                    : 'text-parchment/50 hover:bg-parchment/5 hover:text-parchment'
+                className="group flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 text-[0.8125rem]"
+                style={{
+                  fontFamily: 'var(--font-ui)',
+                  backgroundColor: active ? 'rgba(255,255,255,0.1)' : 'transparent',
+                  color: active ? '#FFFFFF' : 'rgba(255,255,255,0.65)',
+                }}
+                onMouseEnter={(e) => {
+                  if (!active) {
+                    e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.05)';
+                    e.currentTarget.style.color = 'rgba(255,255,255,0.9)';
                   }
-                `}
-                style={{ fontFamily: 'var(--font-ui)' }}
+                }}
+                onMouseLeave={(e) => {
+                  if (!active) {
+                    e.currentTarget.style.backgroundColor = 'transparent';
+                    e.currentTarget.style.color = 'rgba(255,255,255,0.65)';
+                  }
+                }}
               >
-                <Icon className={`text-base ${active ? 'text-brass' : ''}`} />
+                <Icon className="text-base" />
                 <span className="font-medium">{item.label}</span>
                 {active && (
-                  <span className="ml-auto w-0.5 h-3.5 rounded-full bg-brass" />
+                  <span className="ml-auto w-0.5 h-3.5 rounded-full" style={{ backgroundColor: '#FFFFFF' }} />
                 )}
               </NavLink>
             );
           })}
         </nav>
 
-        {/* Bottom Controls */}
-        <div className="px-5 py-3 border-t border-parchment/10">
+        {/* Dark Mode Toggle */}
+        <div className="px-5 py-3" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <button
             onClick={toggleDarkMode}
-            className="flex items-center gap-3 w-full px-3 py-2 rounded-lg
-                       text-parchment/40 hover:text-parchment hover:bg-parchment/5
-                       transition-all duration-200 text-sm"
-            style={{ fontFamily: 'var(--font-ui)' }}
+            className="flex items-center gap-3 w-full px-3 py-2 rounded-lg transition-all duration-200 text-sm"
+            style={{ fontFamily: 'var(--font-ui)', color: 'rgba(255,255,255,0.55)' }}
+            onMouseEnter={(e) => e.currentTarget.style.color = '#FFFFFF'}
+            onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255,255,255,0.55)'}
           >
-            {darkMode ? <FiSun className="text-candlelight" /> : <FiMoon />}
+            {darkMode ? <FiSun /> : <FiMoon />}
             <span>{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
         </div>
       </aside>
 
-      {/* ── MOBILE OVERLAY ── */}
+      {/* Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/40 backdrop-blur-[2px]"
+          className="fixed inset-0 z-30 backdrop-blur-[2px]"
+          style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* ── MAIN CONTENT ── */}
+      {/* Main */}
       <div className="flex-1 pb-16 lg:pb-0">
-        {/* Top Header */}
-        <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-2.5 bg-parchment/95 backdrop-blur-sm border-b border-brass/15">
+        {/* Toolbar */}
+        <div className="flex items-center justify-between px-4 pt-3 pb-1 max-w-6xl mx-auto">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="p-2 text-ink rounded-lg hover:bg-brass/10 transition-colors"
+            className="p-2 rounded-lg transition-colors"
+            style={{ color: darkMode ? '#94A3B8' : '#6B7280' }}
           >
             <FiMenu className="text-lg" />
           </button>
-
-          <span
-            className="text-base font-semibold tracking-wide"
-            style={{ fontFamily: 'var(--font-heading)', color: darkMode ? 'var(--color-gold)' : 'var(--color-leather)' }}
-          >
-            Hisaab
-          </span>
-
           <button
             onClick={toggleDarkMode}
-            className="p-2 text-ink rounded-lg hover:bg-brass/10 transition-colors"
+            className="p-2 rounded-lg transition-colors"
+            style={{ color: darkMode ? '#94A3B8' : '#6B7280' }}
           >
             {darkMode ? <FiSun /> : <FiMoon />}
           </button>
-        </header>
+        </div>
 
-        {/* Page Content */}
-        <main className="p-4 md:p-6 lg:p-8 max-w-6xl mx-auto">
+        <main className="px-4 pb-4 md:px-6 md:pb-6 lg:px-8 lg:pb-8 max-w-6xl mx-auto">
           {children}
         </main>
       </div>
 
-      {/* ── MOBILE BOTTOM NAV ── */}
-      <nav className="fixed bottom-0 left-0 right-0 z-20 lg:hidden bg-parchment/95 dark:bg-ink/95 backdrop-blur-sm border-t border-brass/15 px-2 py-1.5 safe-area-pb">
+      {/* Bottom Nav */}
+      <nav
+        className="fixed bottom-0 left-0 right-0 z-20 lg:hidden backdrop-blur-sm px-2 py-1.5"
+        style={{
+          backgroundColor: darkMode ? 'rgba(15,23,42,0.95)' : 'rgba(255,255,255,0.95)',
+          borderTop: darkMode ? '1px solid #334155' : '1px solid #E5E7EB',
+        }}
+      >
         <div className="flex items-center justify-around">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -167,14 +174,12 @@ function Layout({ children }) {
               <NavLink
                 key={item.path}
                 to={item.path}
-                className={`
-                  flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg
-                  transition-colors duration-200
-                  ${active
-                    ? 'text-brass'
-                    : 'text-sepia/50 hover:text-sepia'
-                  }
-                `}
+                className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                style={{
+                  color: active
+                    ? (darkMode ? '#F1F5F9' : '#1A1A2E')
+                    : (darkMode ? '#64748B' : '#9CA3AF'),
+                }}
               >
                 <Icon className="text-lg" />
                 <span

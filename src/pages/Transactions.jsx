@@ -21,162 +21,114 @@ function Transactions() {
         if (filterType !== 'all' && t.type !== filterType) return false;
         if (debouncedSearch) {
           const lowerSearch = debouncedSearch.toLowerCase();
-          const matchTitle = t.title.toLowerCase().includes(lowerSearch);
-          const matchNotes = t.notes?.toLowerCase().includes(lowerSearch);
-          const matchCategory = t.category?.toLowerCase().includes(lowerSearch);
-          return matchTitle || matchNotes || matchCategory;
+          return (
+            t.title.toLowerCase().includes(lowerSearch) ||
+            t.notes?.toLowerCase().includes(lowerSearch) ||
+            t.category?.toLowerCase().includes(lowerSearch)
+          );
         }
         return true;
       })
       .sort((a, b) => {
         switch (sortBy) {
-          case 'date-desc':
-            return new Date(b.date) - new Date(a.date);
-          case 'date-asc':
-            return new Date(a.date) - new Date(b.date);
-          case 'amount-desc':
-            return b.amount - a.amount;
-          case 'amount-asc':
-            return a.amount - b.amount;
-          default:
-            return 0;
+          case 'date-desc': return new Date(b.date) - new Date(a.date);
+          case 'date-asc': return new Date(a.date) - new Date(b.date);
+          case 'amount-desc': return b.amount - a.amount;
+          case 'amount-asc': return a.amount - b.amount;
+          default: return 0;
         }
       });
   }, [transactions, filterType, debouncedSearch, sortBy]);
 
   return (
     <motion.div 
-      className="w-full pb-6"
-      initial={{ opacity: 0, y: 10 }}
+      className="w-full"
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
+      transition={{ duration: 0.3 }}
     >
-      {/* Page Header */}
       <header className="mb-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 style={{ fontFamily: 'var(--font-heading)' }}>
-              Transaction Ledger
-            </h1>
-            <p className="mt-0.5 text-sm" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)' }}>
-              A complete record of all your financial entries.
-            </p>
+            <h1 style={{ fontFamily: 'var(--font-heading)' }}>Transactions</h1>
+            <p className="mt-0.5 text-sm text-sepia">All recorded entries.</p>
           </div>
           <Link to="/transactions/new" className="brass-button inline-flex items-center gap-2 shrink-0">
-            <FiPlus />
+            <FiPlus size={14} />
             New Entry
           </Link>
         </div>
       </header>
 
-      {/* Search & Filter Bar */}
-      <div className="ledger-card mb-5 p-3.5">
+      {/* Filters */}
+      <div className="ledger-card mb-5 p-3">
         <div className="flex flex-col md:flex-row gap-2.5">
-          {/* Search Input */}
           <div className="relative flex-1">
-            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-brass/50" />
+            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
-              placeholder="Search by title, notes, or category..."
+              placeholder="Search entries..."
               className="vintage-input pl-9"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-
           <div className="flex flex-col sm:flex-row gap-2.5">
-            <select
-              className="vintage-input py-2"
-              value={filterType}
-              onChange={(e) => setFilterType(e.target.value)}
-              style={{ cursor: 'pointer' }}
-            >
+            <select className="vintage-input py-2" value={filterType} onChange={(e) => setFilterType(e.target.value)}>
               <option value="all">All Types</option>
-              <option value="income">Income Only</option>
-              <option value="expense">Expenses Only</option>
+              <option value="income">Income</option>
+              <option value="expense">Expenses</option>
             </select>
-
-            <select
-              className="vintage-input py-2"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              style={{ cursor: 'pointer' }}
-            >
-              <option value="date-desc">Newest First</option>
-              <option value="date-asc">Oldest First</option>
-              <option value="amount-desc">Highest Amount</option>
-              <option value="amount-asc">Lowest Amount</option>
+            <select className="vintage-input py-2" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              <option value="date-desc">Newest</option>
+              <option value="date-asc">Oldest</option>
+              <option value="amount-desc">Highest</option>
+              <option value="amount-asc">Lowest</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Results Count */}
-      <div className="mb-3 text-[11px] text-sepia/70 uppercase tracking-wider" style={{ fontFamily: 'var(--font-ui)' }}>
-        Showing {processedTransactions.length} {processedTransactions.length === 1 ? 'entry' : 'entries'}
+      <div className="mb-3 text-[11px] text-sepia uppercase tracking-wider" style={{ fontFamily: 'var(--font-ui)' }}>
+        {processedTransactions.length} {processedTransactions.length === 1 ? 'entry' : 'entries'}
       </div>
 
-      {/* Transaction List or Empty State */}
       {transactions.length === 0 ? (
         <div className="ledger-card flex flex-col items-center justify-center py-14">
-          <div className="w-10 h-10 rounded-full bg-brass/10 flex items-center justify-center mb-4">
-            <FiPlus className="text-brass text-lg" />
+          <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-4">
+            <FiPlus className="text-sepia text-lg" />
           </div>
-          <h3
-            className="mb-1.5"
-            style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-leather)' }}
-          >
-            Your Ledger is Empty
-          </h3>
-          <p
-            className="text-center max-w-xs mb-5 text-sm"
-            style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)' }}
-          >
-            No transactions have been recorded yet. Begin by adding your first entry.
+          <h3 className="mb-1.5" style={{ fontFamily: 'var(--font-heading)' }}>No Transactions Yet</h3>
+          <p className="text-center max-w-xs mb-5 text-sm text-sepia">
+            Start tracking your finances by adding your first entry.
           </p>
           <Link to="/transactions/new" className="brass-button inline-flex items-center gap-2">
-            <FiPlus />
-            Record First Entry
+            <FiPlus size={14} />
+            Add Entry
           </Link>
         </div>
       ) : processedTransactions.length === 0 ? (
         <div className="ledger-card flex flex-col items-center justify-center py-10">
-          <FiSearch className="text-2xl text-brass/30 mb-2.5" />
-          <p
-            className="text-center text-sm"
-            style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)' }}
-          >
-            No entries match your search and filter criteria.
-          </p>
+          <FiSearch className="text-2xl text-gray-300 mb-2.5" />
+          <p className="text-center text-sm text-sepia">No entries match your search criteria.</p>
         </div>
       ) : (
         <motion.div 
-          className="space-y-2.5"
+          className="space-y-2"
           initial="hidden"
           animate="show"
-          variants={{
-            hidden: {},
-            show: {
-              transition: { staggerChildren: 0.04 }
-            }
-          }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.03 } } }}
         >
           {processedTransactions.map((transaction) => (
             <motion.div 
               key={transaction.id}
-              variants={{
-                hidden: { opacity: 0, x: -8 },
-                show: { opacity: 1, x: 0 }
-              }}
+              variants={{ hidden: { opacity: 0, y: 4 }, show: { opacity: 1, y: 0 } }}
             >
-              <TransactionCard
-                transaction={transaction}
-                onDelete={deleteTransaction}
-              />
+              <TransactionCard transaction={transaction} onDelete={deleteTransaction} />
             </motion.div>
           ))}
         </motion.div>
-    )}
+      )}
     </motion.div>
   );
 }

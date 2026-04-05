@@ -4,13 +4,11 @@ import { formatCurrency } from '../utils/currencyFormatter';
 function BudgetCard({ budget, spent, remaining, percentage, isOverBudget }) {
   if (!budget || budget === 0) {
     return (
-      <div className="ledger-card p-5 flex items-center gap-4 text-sepia bg-parchment-dark/20 border-dashed border-sepia/25">
+      <div className="ledger-card p-5 flex items-center gap-4 text-sepia border-dashed">
         <div className="hidden sm:flex text-2xl opacity-30 font-heading">--</div>
         <div>
-          <h3 className="font-heading mb-1 text-ink dark:text-parchment">No Budget Set</h3>
-          <p className="text-sm opacity-70" style={{ fontFamily: 'var(--font-ui)' }}>
-            Set a monthly limit to track your spending.
-          </p>
+          <h3 className="font-heading mb-1">No Budget Set</h3>
+          <p className="text-sm text-sepia">Set a monthly limit to start tracking.</p>
         </div>
       </div>
     );
@@ -22,27 +20,24 @@ function BudgetCard({ budget, spent, remaining, percentage, isOverBudget }) {
   return (
     <div className="ledger-card p-5">
       <div className="flex items-center justify-between mb-2">
-        <h3 className="font-heading text-ink dark:text-parchment">Monthly Budget</h3>
+        <h3 className="font-heading">Monthly Budget</h3>
         <span
-          className={`px-2 py-0.5 rounded text-[11px] border transition-colors ${
-            isOverBudget
-              ? 'bg-danger/10 text-danger border-danger/25'
-              : isWarning
-              ? 'bg-warning/10 text-warning border-warning/25'
-              : 'bg-success/10 text-success border-success/25'
+          className={`px-2 py-0.5 rounded text-[11px] border ${
+            isOverBudget ? 'bg-danger/10 text-danger border-danger/20'
+              : isWarning ? 'bg-warning/10 text-warning border-warning/20'
+              : 'bg-success/10 text-success border-success/20'
           }`}
           style={{ fontFamily: 'var(--font-ui)' }}
         >
-          {percentage}% Used
+          {percentage}%
         </span>
       </div>
 
-      <p className="text-sm text-sepia/70 mb-5" style={{ fontFamily: 'var(--font-body)' }}>
-        {formatCurrency(spent)} of {formatCurrency(budget)} spent this month.
+      <p className="text-sm text-sepia mb-4">
+        {formatCurrency(spent)} of {formatCurrency(budget)} spent.
       </p>
 
-      {/* Progress Bar */}
-      <div className="h-2.5 bg-parchment-dark/60 rounded-full overflow-hidden mb-3 border border-sepia/15">
+      <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden mb-3">
         <div
           className={`h-full rounded-full transition-all duration-700 ease-out ${
             isOverBudget ? 'bg-danger' : isWarning ? 'bg-warning' : 'bg-success'
@@ -52,25 +47,21 @@ function BudgetCard({ budget, spent, remaining, percentage, isOverBudget }) {
       </div>
 
       <div className="flex items-center justify-between text-sm" style={{ fontFamily: 'var(--font-ui)' }}>
-        <div className="flex items-center gap-1.5 text-sepia">
+        <div className="flex items-center gap-1.5">
           {isOverBudget ? (
             <>
-              <FiAlertTriangle className="text-danger" />
-              <span className="text-danger font-medium text-[11px] uppercase tracking-wider">Over Budget</span>
+              <FiAlertTriangle className="text-danger" size={14} />
+              <span className="text-danger text-[11px] font-medium uppercase tracking-wider">Over Budget</span>
             </>
           ) : (
             <>
-              <FiCheckCircle className="text-success" />
-              <span className="text-[11px] uppercase tracking-wider opacity-70">Remaining</span>
+              <FiCheckCircle className="text-success" size={14} />
+              <span className="text-[11px] text-sepia uppercase tracking-wider">Remaining</span>
             </>
           )}
         </div>
-        <span
-          className={`font-bold font-heading text-base ${
-            isOverBudget ? 'text-danger' : 'text-ink dark:text-parchment'
-          }`}
-        >
-          {isOverBudget ? formatCurrency(Math.abs(remaining)) : formatCurrency(remaining)}
+        <span className={`font-bold font-heading text-base ${isOverBudget ? 'text-danger' : ''}`}>
+          {formatCurrency(Math.abs(remaining))}
         </span>
       </div>
     </div>

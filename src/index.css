@@ -1,72 +1,48 @@
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   📖 WHAT IS THIS FILE?
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   This is our GLOBAL STYLESHEET — the foundation of how Hisaab looks.
-   It's imported in main.jsx, so every component inherits these styles.
-
-   CONCEPT: CSS CUSTOM PROPERTIES (a.k.a. CSS Variables)
-   Instead of hardcoding "#F5ECD7" everywhere, we define:
-     --color-parchment: #F5ECD7;
-   Then use it as: background: var(--color-parchment);
-   
-   WHY? If we ever want to change parchment color, we change it ONCE here.
-   This is the same idea as "single source of truth" from React state!
-
-   COMMON BEGINNER MISTAKE:
-   Putting all styles inline in components. That makes it impossible to
-   maintain a consistent design system. Always define your palette and
-   typography in one central place.
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
-/* Tailwind CSS v4 import — this single line activates all Tailwind utilities */
 @import "tailwindcss";
 
-/* ━━━━━━━━ CUSTOM TAILWIND THEME ━━━━━━━━ */
 @theme {
-  /* ── Color Palette: The Vintage Ledger ── */
-  --color-parchment: #F5ECD7;
-  --color-parchment-dark: #E8DCC3;
-  --color-brass: #C8A96E;
-  --color-brass-light: #D4B87D;
-  --color-leather: #8B5E3C;
-  --color-leather-light: #A67B5B;
-  --color-ink: #2C1A0E;
-  --color-ink-light: #4A3728;
-  --color-mahogany: #3D2B1F;
+  /* Color Palette — Professional Finance */
+  --color-parchment: #F8F9FA;
+  --color-parchment-dark: #E9ECEF;
+  --color-brass: #B8860B;
+  --color-brass-light: #D4A84B;
+  --color-leather: #6B4226;
+  --color-leather-light: #8B6240;
+  --color-ink: #1A1A2E;
+  --color-ink-light: #374151;
+  --color-mahogany: #2D1B30;
   --color-gold: #D4A856;
   --color-gold-light: #E0BE7A;
-  --color-candlelight: #FFD699;
-  --color-sepia: #704214;
-  --color-sepia-light: #8B5A2B;
-  --color-cream: #FAF6ED;
+  --color-candlelight: #E2E8F0;
+  --color-sepia: #6B7280;
+  --color-sepia-light: #9CA3AF;
+  --color-cream: #FFFFFF;
   --color-rust: #A0522D;
   --color-burgundy: #722F37;
   --color-forest: #2D5016;
-  --color-success: #5B8C3E;
-  --color-danger: #8B2500;
-  --color-warning: #CC7722;
+  --color-success: #16A34A;
+  --color-danger: #DC2626;
+  --color-warning: #D97706;
 
-  /* ── Typography ── */
+  /* Typography */
   --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'EB Garamond', 'Times New Roman', serif;
-  --font-ui: 'Lato', 'Helvetica Neue', sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+  --font-ui: 'Inter', 'Helvetica Neue', sans-serif;
 
-  /* ── Spacing scale ── */
+  /* Spacing */
   --spacing-page: 2rem;
 
-  /* ── Border Radius ── */
-  --radius-card: 0.5rem;
+  /* Border Radius */
+  --radius-card: 0.625rem;
   --radius-badge: 9999px;
 
-  /* ── Shadows ── */
-  --shadow-card: 0 2px 8px rgba(44, 26, 14, 0.15);
-  --shadow-card-hover: 0 4px 16px rgba(44, 26, 14, 0.25);
-  --shadow-ledger: 0 1px 3px rgba(44, 26, 14, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-ledger: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-/* ━━━━━━━━ BASE STYLES ━━━━━━━━ */
-
-/* Reset & Baseline */
+/* Reset */
 *,
 *::before,
 *::after {
@@ -85,33 +61,30 @@ body {
   font-family: var(--font-body);
   background-color: var(--color-parchment);
   color: var(--color-ink);
-  line-height: 1.6;
+  line-height: 1.55;
   min-height: 100vh;
-  position: relative;
 }
 
 #root {
-  position: relative;
   min-height: 100vh;
 }
 
-/* ━━━━━━━━ TYPOGRAPHY ━━━━━━━━ */
-
+/* Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-ink);
   line-height: 1.3;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
 }
 
-h1 { font-size: 2rem; font-weight: 700; }
-h2 { font-size: 1.5rem; font-weight: 600; }
-h3 { font-size: 1.2rem; font-weight: 600; }
-h4 { font-size: 1.05rem; font-weight: 600; }
+h1 { font-size: 1.75rem; font-weight: 700; }
+h2 { font-size: 1.375rem; font-weight: 600; }
+h3 { font-size: 1.125rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
 
 p {
   font-family: var(--font-body);
-  font-size: 1.05rem;
+  font-size: 0.9375rem;
   color: var(--color-ink-light);
 }
 
@@ -122,7 +95,7 @@ small {
 }
 
 a {
-  color: var(--color-leather);
+  color: var(--color-ink);
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -131,34 +104,28 @@ a:hover {
   color: var(--color-brass);
 }
 
-/* ━━━━━━━━ SCROLLBAR STYLING ━━━━━━━━ */
-
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-parchment-dark);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-brass);
-  border-radius: 4px;
+  background: var(--color-sepia-light);
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-leather);
+  background: var(--color-sepia);
 }
 
-/* ━━━━━━━━ DARK MODE (Candlelight Theme) ━━━━━━━━ */
-/* 
-   We use the .dark class on <html> to toggle dark mode.
-   This makes ALL our Tailwind dark: variants work automatically.
-*/
-
+/* Dark Mode */
 html.dark body {
-  background-color: #1A0F08;
-  color: var(--color-candlelight);
+  background-color: #0F172A;
+  color: #E2E8F0;
 }
 
 html.dark h1,
@@ -167,28 +134,26 @@ html.dark h3,
 html.dark h4,
 html.dark h5,
 html.dark h6 {
-  color: var(--color-gold);
+  color: #F1F5F9;
 }
 
 html.dark p {
-  color: var(--color-candlelight);
+  color: #CBD5E1;
+}
+
+html.dark small {
+  color: #94A3B8;
 }
 
 html.dark a {
-  color: var(--color-brass-light);
-}
-
-html.dark ::-webkit-scrollbar-track {
-  background: #1A0F08;
+  color: #E2E8F0;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: var(--color-sepia);
+  background: #475569;
 }
 
-/* ━━━━━━━━ UTILITY CLASSES ━━━━━━━━ */
-
-/* Screen-reader only */
+/* Utilities */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -200,15 +165,3 @@ html.dark ::-webkit-scrollbar-thumb {
   white-space: nowrap;
   border: 0;
 }
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   ✅ WHAT JUST HAPPENED?
-   We created the entire design foundation for Hisaab:
-   1. Tailwind CSS import — gives us utility classes like p-4, flex, etc.
-   2. @theme block — custom colors, fonts, shadows available as Tailwind tokens
-   3. Base reset — consistent starting point across browsers
-   4. Typography scale — headings use Playfair Display, body uses EB Garamond
-   5. Parchment noise texture — subtle paper feel via SVG data URI
-   6. Dark mode — candlelight theme with warm golds and deep browns
-   7. Custom scrollbar — even the scrollbar matches our ledger theme!
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
