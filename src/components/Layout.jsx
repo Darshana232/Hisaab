@@ -135,7 +135,7 @@ function Layout({ children }) {
       {/* Main */}
       <div className="flex-1 pb-16 lg:pb-0">
         {/* Toolbar */}
-        <div className="flex items-center justify-between px-4 pt-3 pb-1 max-w-6xl mx-auto">
+        <div className="flex items-center justify-between px-3 sm:px-4 pt-3 pb-1 max-w-6xl mx-auto">
           <button
             onClick={() => setSidebarOpen(true)}
             className="p-2 rounded-lg transition-colors"
@@ -159,10 +159,12 @@ function Layout({ children }) {
 
       {/* Bottom Nav */}
       <nav
-        className="fixed bottom-0 left-0 right-0 z-20 lg:hidden backdrop-blur-sm px-2 py-1.5"
+        className="fixed bottom-0 left-0 right-0 z-20 lg:hidden backdrop-blur-sm px-1 sm:px-2 safe-area-bottom"
         style={{
           backgroundColor: darkMode ? 'rgba(15,23,42,0.95)' : 'rgba(255,255,255,0.95)',
           borderTop: darkMode ? '1px solid #334155' : '1px solid #E5E7EB',
+          paddingTop: '0.375rem',
+          paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom, 0px))',
         }}
       >
         <div className="flex items-center justify-around">
@@ -174,7 +176,7 @@ function Layout({ children }) {
               <NavLink
                 key={item.path}
                 to={item.path}
-                className="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-lg transition-colors duration-200"
+                className="flex flex-col items-center gap-0.5 px-2 sm:px-3 py-1.5 rounded-lg transition-colors duration-200"
                 style={{
                   color: active
                     ? (darkMode ? '#F1F5F9' : '#1A1A2E')

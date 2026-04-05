@@ -35,7 +35,7 @@ function Dashboard() {
       </header>
 
       {/* Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-5 sm:mb-6">
         <div className="ledger-card p-4">
           <p className="text-[11px] uppercase tracking-wider mb-1 text-sepia" style={{ fontFamily: 'var(--font-ui)' }}>
             Net Balance
@@ -64,8 +64,8 @@ function Dashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <div className="xl:col-span-2 space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="lg:col-span-2 space-y-2.5 sm:space-y-3">
           <div className="flex items-end justify-between pb-2 mb-3" style={{ borderBottom: '1px solid #E5E7EB' }}>
             <h2 style={{ fontFamily: 'var(--font-heading)' }}>Recent Entries</h2>
             <Link

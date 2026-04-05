@@ -52,8 +52,8 @@ function Analytics() {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload?.length) {
       return (
-        <div className="bg-white dark:bg-[#1E293B] border border-gray-200 dark:border-gray-600 p-2.5 rounded-lg shadow-lg text-sm" style={{ fontFamily: 'var(--font-ui)' }}>
-          <p className="font-semibold mb-1 border-b border-gray-100 dark:border-gray-700 pb-1 text-xs">{label}</p>
+        <div className="p-2.5 rounded-lg shadow-lg text-sm" style={{ fontFamily: 'var(--font-ui)', backgroundColor: '#FFFFFF', border: '1px solid #E5E7EB' }}>
+          <p className="font-semibold mb-1 pb-1 text-xs" style={{ borderBottom: '1px solid #F3F4F6' }}>{label}</p>
           {payload.map((entry, i) => (
             <p key={i} className="text-xs" style={{ color: entry.color }}>{entry.name}: {formatCurrency(entry.value)}</p>
           ))}
@@ -71,29 +71,29 @@ function Analytics() {
       </header>
 
       {transactions.length === 0 ? (
-        <div className="ledger-card p-10 text-center">
-          <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mx-auto mb-4">
+        <div className="ledger-card p-8 sm:p-10 text-center">
+          <div className="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: '#F3F4F6' }}>
             <FiPieChart className="text-sepia text-lg" />
           </div>
           <p className="text-sm text-sepia">Add transactions to see analytics.</p>
         </div>
       ) : (
-        <div className="space-y-5">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
             {/* Pie */}
-            <div className="ledger-card p-4 sm:p-5 min-h-[280px]">
-              <h3 className="mb-4 border-b border-gray-100 dark:border-gray-700 pb-2" style={{ fontFamily: 'var(--font-heading)' }}>Expense Breakdown</h3>
+            <div className="ledger-card p-3 sm:p-5">
+              <h3 className="mb-3 sm:mb-4 pb-2" style={{ fontFamily: 'var(--font-heading)', borderBottom: '1px solid #F3F4F6' }}>Expense Breakdown</h3>
               {categoryData.length === 0 ? (
-                <p className="text-center py-8 text-sm text-sepia/50">No expenses.</p>
+                <p className="text-center py-8 text-sm text-sepia">No expenses.</p>
               ) : (
-                <div className="h-60 sm:h-72 w-full">
+                <div className="h-56 sm:h-72 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                      <Pie data={categoryData} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={2} dataKey="value">
+                      <Pie data={categoryData} cx="50%" cy="50%" innerRadius="40%" outerRadius="65%" paddingAngle={2} dataKey="value">
                         {categoryData.map((entry, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
                       </Pie>
                       <Tooltip content={<CustomTooltip />} />
-                      <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontFamily: 'var(--font-ui)', fontSize: '11px' }} />
+                      <Legend iconType="circle" iconSize={7} wrapperStyle={{ fontFamily: 'var(--font-ui)', fontSize: '10px' }} />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
@@ -101,16 +101,16 @@ function Analytics() {
             </div>
 
             {/* Line */}
-            <div className="ledger-card p-4 sm:p-5 min-h-[280px]">
-              <h3 className="mb-4 border-b border-gray-100 dark:border-gray-700 pb-2" style={{ fontFamily: 'var(--font-heading)' }}>Balance Trend</h3>
-              <div className="h-60 sm:h-72 w-full">
+            <div className="ledger-card p-3 sm:p-5">
+              <h3 className="mb-3 sm:mb-4 pb-2" style={{ fontFamily: 'var(--font-heading)', borderBottom: '1px solid #F3F4F6' }}>Balance Trend</h3>
+              <div className="h-56 sm:h-72 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={monthlyData} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+                  <LineChart data={monthlyData} margin={{ top: 5, right: 5, left: -15, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.5} vertical={false} />
-                    <XAxis dataKey="label" tick={{ fill: '#6B7280', fontSize: 11, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} dy={8} />
-                    <YAxis tickFormatter={formatCompactCurrency} tick={{ fill: '#6B7280', fontSize: 11, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} dx={-8} />
+                    <XAxis dataKey="label" tick={{ fill: '#6B7280', fontSize: 10, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} dy={8} />
+                    <YAxis tickFormatter={formatCompactCurrency} tick={{ fill: '#6B7280', fontSize: 10, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} width={45} />
                     <Tooltip content={<CustomTooltip />} />
-                    <Line type="monotone" dataKey="balance" name="Net Balance" stroke="#3B82F6" strokeWidth={2.5} dot={{ r: 3.5, fill: '#3B82F6', strokeWidth: 0 }} activeDot={{ r: 5, fill: '#3B82F6', stroke: '#fff', strokeWidth: 2 }} />
+                    <Line type="monotone" dataKey="balance" name="Net Balance" stroke="#3B82F6" strokeWidth={2} dot={{ r: 3, fill: '#3B82F6', strokeWidth: 0 }} activeDot={{ r: 5, fill: '#3B82F6', stroke: '#fff', strokeWidth: 2 }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -118,18 +118,18 @@ function Analytics() {
           </div>
 
           {/* Bar */}
-          <div className="ledger-card p-4 sm:p-5 min-h-[280px]">
-            <h3 className="mb-4 border-b border-gray-100 dark:border-gray-700 pb-2" style={{ fontFamily: 'var(--font-heading)' }}>Income vs Expenses</h3>
-            <div className="h-64 w-full">
+          <div className="ledger-card p-3 sm:p-5">
+            <h3 className="mb-3 sm:mb-4 pb-2" style={{ fontFamily: 'var(--font-heading)', borderBottom: '1px solid #F3F4F6' }}>Income vs Expenses</h3>
+            <div className="h-56 sm:h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={monthlyData} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
+                <BarChart data={monthlyData} margin={{ top: 5, right: 5, left: -15, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.5} vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: '#6B7280', fontSize: 11, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} dy={8} />
-                  <YAxis tickFormatter={formatCompactCurrency} tick={{ fill: '#6B7280', fontSize: 11, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} dx={-8} />
+                  <XAxis dataKey="label" tick={{ fill: '#6B7280', fontSize: 10, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} dy={8} />
+                  <YAxis tickFormatter={formatCompactCurrency} tick={{ fill: '#6B7280', fontSize: 10, fontFamily: 'var(--font-ui)' }} axisLine={false} tickLine={false} width={45} />
                   <Tooltip content={<CustomTooltip />} cursor={{ fill: '#F3F4F6' }} />
-                  <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontFamily: 'var(--font-ui)', fontSize: '11px', paddingTop: '8px' }} />
-                  <Bar dataKey="income" name="Income" fill="#10B981" radius={[3, 3, 0, 0]} maxBarSize={36} />
-                  <Bar dataKey="expense" name="Expense" fill="#EF4444" radius={[3, 3, 0, 0]} maxBarSize={36} />
+                  <Legend iconType="circle" iconSize={7} wrapperStyle={{ fontFamily: 'var(--font-ui)', fontSize: '10px', paddingTop: '8px' }} />
+                  <Bar dataKey="income" name="Income" fill="#10B981" radius={[3, 3, 0, 0]} maxBarSize={28} />
+                  <Bar dataKey="expense" name="Expense" fill="#EF4444" radius={[3, 3, 0, 0]} maxBarSize={28} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

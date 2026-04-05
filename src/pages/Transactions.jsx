@@ -61,8 +61,8 @@ function Transactions() {
       </header>
 
       {/* Filters */}
-      <div className="ledger-card mb-5 p-3">
-        <div className="flex flex-col md:flex-row gap-2.5">
+      <div className="ledger-card mb-4 sm:mb-5 p-2.5 sm:p-3">
+        <div className="flex flex-col md:flex-row gap-2">
           <div className="relative flex-1">
             <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
@@ -114,7 +114,7 @@ function Transactions() {
         </div>
       ) : (
         <motion.div 
-          className="space-y-2"
+          className="space-y-2 sm:space-y-2.5"
           initial="hidden"
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.03 } } }}
