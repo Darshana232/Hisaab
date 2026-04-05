@@ -2,58 +2,41 @@ import { useState } from 'react';
 import { FiRefreshCw, FiDollarSign } from 'react-icons/fi';
 import { useCurrency } from '../hooks/useCurrency';
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   📖 REACT CONCEPT: LEVERAGING CUSTOM HOOKS
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   We built `useCurrency` in Phase 2. Now we actually use it!
-   
-   This component doesn't fetch any data itself — the hook
-   handles the API call and cleanup. This component just
-   manages the local UI state (what the user typed) and
-   calls the `convert` function provided by the hook.
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
 function CurrencyConverter() {
-  // We use our custom hook!
   const { convert, loading, error } = useCurrency('USD');
   
   const [amount, setAmount] = useState('100');
   const [targetCurrency, setTargetCurrency] = useState('INR');
 
-  // We immediately calculate the resulting amount
-  // If loading or error, it returns the raw amount, but we handle the UI gracefully below
   const result = convert(parseFloat(amount) || 0, 'USD', targetCurrency);
 
   return (
-    <div className="ledger-card p-6">
-      <div className="flex items-center gap-2 mb-4">
-        <FiDollarSign className="text-brass text-xl" />
-        <h3 className="text-lg font-heading">Currency Exchange</h3>
+    <div className="ledger-card p-5">
+      <div className="flex items-center gap-2 mb-3">
+        <FiDollarSign className="text-brass text-lg" />
+        <h3 className="font-heading">Currency Exchange</h3>
       </div>
       
-      <p className="text-sm font-body text-sepia/90 mb-6">
-        Convert values from USD base. Check foreign transactions easily.
+      <p className="text-sm text-sepia/70 mb-4" style={{ fontFamily: 'var(--font-body)' }}>
+        Convert values from USD base rate.
       </p>
 
-      {/* Loading / Error States */}
       {loading && (
-        <div className="text-xs text-brass font-ui flex items-center gap-2 mb-4">
-          <FiRefreshCw className="animate-spin" /> Fetching live rates...
+        <div className="text-[11px] text-brass flex items-center gap-1.5 mb-3" style={{ fontFamily: 'var(--font-ui)' }}>
+          <FiRefreshCw className="animate-spin" size={12} /> Fetching live rates...
         </div>
       )}
       
       {error && (
-        <div className="text-xs text-danger font-ui mb-4">
+        <div className="text-[11px] text-danger mb-3" style={{ fontFamily: 'var(--font-ui)' }}>
            Unable to fetch live rates. Using fallback values.
         </div>
       )}
 
-      {/* Converter Form */}
-      <div className="flex flex-col gap-4">
-        
+      <div className="flex flex-col gap-3">
         {/* Source: USD */}
         <div className="flex gap-2">
-          <div className="bg-parchment-dark/50 border border-sepia/20 px-3 py-2 rounded text-sm font-ui flex items-center shrink-0">
+          <div className="bg-parchment-dark/40 border border-sepia/15 px-2.5 py-2 rounded text-xs flex items-center shrink-0" style={{ fontFamily: 'var(--font-ui)' }}>
             USD
           </div>
           <input
@@ -65,8 +48,8 @@ function CurrencyConverter() {
           />
         </div>
 
-        <div className="flex items-center justify-center text-sepia opacity-50">
-          <FiRefreshCw />
+        <div className="flex items-center justify-center text-sepia/40">
+          <FiRefreshCw size={14} />
         </div>
 
         {/* Target */}
@@ -74,7 +57,8 @@ function CurrencyConverter() {
           <select 
              value={targetCurrency}
              onChange={(e) => setTargetCurrency(e.target.value)}
-             className="bg-parchment-dark/50 border border-sepia/20 px-3 py-2 rounded text-sm font-ui shrink-0 cursor-pointer"
+             className="bg-parchment-dark/40 border border-sepia/15 px-2.5 py-2 rounded text-xs shrink-0 cursor-pointer"
+             style={{ fontFamily: 'var(--font-ui)' }}
           >
             <option value="INR">INR</option>
             <option value="EUR">EUR</option>
@@ -83,12 +67,10 @@ function CurrencyConverter() {
             <option value="CAD">CAD</option>
           </select>
           
-          <div className="vintage-input flex-1 min-w-0 flex items-center bg-transparent">
-            {/* Show Result! */}
+          <div className="vintage-input flex-1 min-w-0 flex items-center bg-transparent text-sm">
             {!loading && !isNaN(result) ? result.toFixed(2) : '---'}
           </div>
         </div>
-
       </div>
     </div>
   );

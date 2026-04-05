@@ -1,50 +1,24 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FiPlus, FiSearch, FiFilter } from 'react-icons/fi';
-import { GiQuillInk } from 'react-icons/gi';
+import { FiPlus, FiSearch } from 'react-icons/fi';
 import { useTransactions } from '../hooks/useTransactions';
 import { useDebounce } from '../hooks/useDebounce';
 import TransactionCard from '../components/TransactionCard';
 
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   📖 REACT CONCEPT: useMemo FOR EXPENSIVE OPERATIONS
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   In React, a component re-renders whenever its state changes.
-   If we have 1000 transactions, filtering and sorting them on
-   EVERY re-render (even if just typing in the search box)
-   could slow down the app.
-
-   `useMemo` caches the result of a calculation.
-   It only recalculates when one of its dependencies changes
-   (like `transactions`, `searchTerm`, or `filterType`).
-
-   COMMON BEGINNER MISTAKE:
-   Using useMemo for everything. If the array is tiny or the
-   calculation is simple, useMemo is slower than just calculating
-   it. We use it here because filtering + sorting a potentially
-   large array is a classic use case.
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
-
 function Transactions() {
   const { transactions, deleteTransaction } = useTransactions();
   
-  // Local state for UI controls
   const [searchTerm, setSearchTerm] = useState('');
-  const [filterType, setFilterType] = useState('all'); // 'all', 'income', 'expense'
-  const [sortBy, setSortBy] = useState('date-desc'); // 'date-desc', 'date-asc', 'amount-desc', 'amount-asc'
+  const [filterType, setFilterType] = useState('all');
+  const [sortBy, setSortBy] = useState('date-desc');
 
-  // Debounce the search term so we don't filter on every keystroke
   const debouncedSearch = useDebounce(searchTerm, 300);
 
-  // The cached, filtered, and sorted list of transactions
   const processedTransactions = useMemo(() => {
     return transactions
       .filter((t) => {
-        // 1. Filter by type
         if (filterType !== 'all' && t.type !== filterType) return false;
-        
-        // 2. Filter by search term
         if (debouncedSearch) {
           const lowerSearch = debouncedSearch.toLowerCase();
           const matchTitle = t.title.toLowerCase().includes(lowerSearch);
@@ -55,7 +29,6 @@ function Transactions() {
         return true;
       })
       .sort((a, b) => {
-        // 3. Sort
         switch (sortBy) {
           case 'date-desc':
             return new Date(b.date) - new Date(a.date);
@@ -74,21 +47,18 @@ function Transactions() {
   return (
     <motion.div 
       className="w-full pb-6"
-      initial={{ opacity: 0, y: 15 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
+      transition={{ duration: 0.35 }}
     >
       {/* Page Header */}
-      <header className="mb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <header className="mb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1
-              className="text-3xl"
-              style={{ fontFamily: 'var(--font-heading)' }}
-            >
+            <h1 style={{ fontFamily: 'var(--font-heading)' }}>
               Transaction Ledger
             </h1>
-            <p className="mt-1" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)' }}>
+            <p className="mt-0.5 text-sm" style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)' }}>
               A complete record of all your financial entries.
             </p>
           </div>
@@ -100,22 +70,21 @@ function Transactions() {
       </header>
 
       {/* Search & Filter Bar */}
-      <div className="ledger-card mb-6">
-        <div className="flex flex-col md:flex-row gap-3">
+      <div className="ledger-card mb-5 p-3.5">
+        <div className="flex flex-col md:flex-row gap-2.5">
           {/* Search Input */}
           <div className="relative flex-1">
-            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-brass opacity-60" />
+            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-brass/50" />
             <input
               type="text"
               placeholder="Search by title, notes, or category..."
-              className="vintage-input pl-10"
+              className="vintage-input pl-9"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            {/* Filter Dropdown */}
+          <div className="flex flex-col sm:flex-row gap-2.5">
             <select
               className="vintage-input py-2"
               value={filterType}
@@ -127,7 +96,6 @@ function Transactions() {
               <option value="expense">Expenses Only</option>
             </select>
 
-            {/* Sort Dropdown */}
             <select
               className="vintage-input py-2"
               value={sortBy}
@@ -144,26 +112,27 @@ function Transactions() {
       </div>
 
       {/* Results Count */}
-      <div className="mb-4 text-sm text-sepia" style={{ fontFamily: 'var(--font-ui)' }}>
+      <div className="mb-3 text-[11px] text-sepia/70 uppercase tracking-wider" style={{ fontFamily: 'var(--font-ui)' }}>
         Showing {processedTransactions.length} {processedTransactions.length === 1 ? 'entry' : 'entries'}
       </div>
 
       {/* Transaction List or Empty State */}
       {transactions.length === 0 ? (
-        /* True Empty State (no data at all) */
-        <div className="ledger-card ledger-card--ruled flex flex-col items-center justify-center py-16">
-          <GiQuillInk className="text-4xl text-brass/30 mb-4" />
+        <div className="ledger-card flex flex-col items-center justify-center py-14">
+          <div className="w-10 h-10 rounded-full bg-brass/10 flex items-center justify-center mb-4">
+            <FiPlus className="text-brass text-lg" />
+          </div>
           <h3
-            className="text-lg mb-2"
+            className="mb-1.5"
             style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-leather)' }}
           >
             Your Ledger is Empty
           </h3>
           <p
-            className="text-center max-w-sm mb-6"
-            style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)', fontStyle: 'italic' }}
+            className="text-center max-w-xs mb-5 text-sm"
+            style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)' }}
           >
-            No transactions have been recorded yet. Begin by adding your first financial entry.
+            No transactions have been recorded yet. Begin by adding your first entry.
           </p>
           <Link to="/transactions/new" className="brass-button inline-flex items-center gap-2">
             <FiPlus />
@@ -171,26 +140,24 @@ function Transactions() {
           </Link>
         </div>
       ) : processedTransactions.length === 0 ? (
-        /* Search Empty State (no results match criteria) */
-        <div className="ledger-card ledger-card--ruled flex flex-col items-center justify-center py-12">
-          <FiSearch className="text-3xl text-brass/30 mb-3" />
+        <div className="ledger-card flex flex-col items-center justify-center py-10">
+          <FiSearch className="text-2xl text-brass/30 mb-2.5" />
           <p
-            className="italic text-center"
+            className="text-center text-sm"
             style={{ fontFamily: 'var(--font-body)', color: 'var(--color-sepia)' }}
           >
             No entries match your search and filter criteria.
           </p>
         </div>
       ) : (
-        /* Render the list using our mapped TransactionCard components */
         <motion.div 
-          className="space-y-3"
+          className="space-y-2.5"
           initial="hidden"
           animate="show"
           variants={{
             hidden: {},
             show: {
-              transition: { staggerChildren: 0.05 }
+              transition: { staggerChildren: 0.04 }
             }
           }}
         >
@@ -198,7 +165,7 @@ function Transactions() {
             <motion.div 
               key={transaction.id}
               variants={{
-                hidden: { opacity: 0, x: -10 },
+                hidden: { opacity: 0, x: -8 },
                 show: { opacity: 1, x: 0 }
               }}
             >
@@ -215,19 +182,3 @@ function Transactions() {
 }
 
 export default Transactions;
-
-/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-   ✅ WHAT JUST HAPPENED?
-   We brought the Transactions page to life!
-   
-   1. Data Connection: Connected to useTransactions hook.
-   2. Local State: Added state for search, filter, and sort options.
-   3. Optimization: Used useDebounce so we don't query while typing.
-   4. useMemo: We implemented the filter and sort logic efficiently.
-   5. List Rendering: We used Array.map() to turn our data array
-      into an array of <TransactionCard /> components.
-
-   Note how we pass `transaction` and `onDelete={deleteTransaction}`
-   as props to the card. The card handles display; the context
-   handles the data logic.
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
